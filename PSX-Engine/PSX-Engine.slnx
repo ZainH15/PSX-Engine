@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="PSX-Engine.vcxproj" Id="0e04acf3-e994-4feb-b155-d2baf9c8124e" />
+</Solution>
