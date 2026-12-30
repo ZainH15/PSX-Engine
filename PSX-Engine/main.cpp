@@ -1,25 +1,52 @@
-#include <iostream>
-#include <vector>
+#include<iostream>
+#include<glad/glad.h>
+#include<GLFW/glfw3.h>
 
-struct Vec3 {
-    float x, y, z;
-};
+int main()
+{
+	// Initialise GLFW
+	glfwInit();
 
-// Pass by const reference (&) so we don't copy the whole vector
-void printVertices(const std::vector<Vec3>& verts) {
-    for (const Vec3& v : verts) {
-        std::cout << "(" << v.x << ", " << v.y << ", " << v.z << ")\n";
-    }
-}
+    // Tell GLFW what version of OpenGL we are using. OpenGL 3.3 in this case
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+	// Telling GLFW that we are using the CORE profile with only modern functions
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-int main() {
-    std::vector<Vec3> triangle = {
-        { -0.5f, -0.5f, 0.0f },
-        { 0.5f, -0.5f, 0.0f },
-        { 0.0f,  0.5f, 0.0f }
-    };
+	// Creating a GLFW window of 800x800 px, named "PSX-Engine"
+	GLFWwindow* window = glfwCreateWindow(800, 800, "PSX-Engine", NULL, NULL);
+	// if condition for when window fails to load
+	if (window == NULL)
+	{
+		std::cout << "Failed to create GLFW window" << std::endl;
+		glfwTerminate();
+		return -1;
+	}
+	// Window added into context
+	glfwMakeContextCurrent(window);
 
-    std::cout << "C++ x64 Compiler Ready! Triangle vertices:\n";
-    printVertices(triangle);
-    return 0;
+	gladLoadGL();
+
+	// Viewport specifications of OpenGL from x = 0, y = 0, to x = 800, y = 800
+	glViewport(0, 0, 800, 800);
+
+	// Colour specifications of background
+	glClearColor(0.07f, 0.13f, 0.17f, 1.0f);
+	// Cleaning previous back buffer and assigning colour
+	glClear(GL_COLOR_BUFFER_BIT);
+	// Swapping back buffer with the front
+	glfwSwapBuffers(window);
+
+	// Main while loop
+	while (!glfwWindowShouldClose(window))
+	{
+		// Taking care of the GLFW events
+		glfwPollEvents();
+	}
+
+	// Deleting window before ending program
+	glfwDestroyWindow(window);
+	// Terminate GLFW
+	glfwTerminate();
+	return 0;
 }
